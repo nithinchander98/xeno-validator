@@ -1,0 +1,43 @@
+columns:
+  customer_name:
+    rules:
+      - type: required
+  customer_phone:
+    rules:
+      - type: required
+      - type: phone
+        country_code: IN
+  order_date:
+    rules:
+      - type: required
+      - type: date
+        date_formats:
+          - "%Y-%m-%d"
+          - "%d/%m/%Y"
+          - "%d-%m-%Y"
+  order_time:
+    rules:
+      - type: required
+      - type: time
+  order_id:
+    rules:
+      - type: required
+      - type: duplicate
+  quantity:
+    rules:
+      - type: required
+      - type: dtype
+        expected_type: int
+  unit_price:
+    rules:
+      - type: required
+      - type: dtype
+        expected_type: float
+  amount:
+    rules:
+      - type: required
+      - type: dtype
+        expected_type: float
+  payment_mode:
+    rules:
+      - type: required

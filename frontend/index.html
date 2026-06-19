@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSV Inspector</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" id="brand-link" aria-label="CSV Inspector home">
+      <span class="brand-mark" aria-hidden="true">✓</span>
+      <span>CSV Inspector</span>
+    </a>
+  </header>
+
+  <main>
+    <section id="upload-view" class="view" aria-labelledby="upload-title">
+      <div class="intro">
+        <h1 id="upload-title">Validate transactions before they enter your system</h1>
+        <p>Upload a CSV, apply column rules, and download clean records.</p>
+      </div>
+
+      <form id="upload-form">
+        <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-controls="file-input">
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <strong>Drop your CSV here</strong>
+          <label for="file-input">or choose a file</label>
+          <input id="file-input" name="file" type="file" accept=".csv">
+        </div>
+        <div class="file-actions">
+          <p id="file-name" class="file-name">No file selected</p>
+          <button id="upload-button" type="submit" disabled>Validate CSV</button>
+        </div>
+        <p id="upload-error" class="inline-error hidden" role="alert"></p>
+
+        <details id="config-panel" class="config-panel">
+          <summary>Validation configuration</summary>
+          <div class="config-grid">
+            <label>Phone column<input id="phone-column" type="text" value="customer_phone" placeholder="customer_phone"></label>
+            <label>Date column<input id="date-column" type="text" value="order_date" placeholder="order_date"></label>
+            <label>Time column<input id="time-column" type="text" value="order_time" placeholder="order_time"></label>
+            <label>Duplicate column<input id="duplicate-column" type="text" value="order_id" placeholder="order_id"></label>
+            <label>Payment mode column<input id="payment-column" type="text" value="payment_mode" placeholder="payment_mode"></label>
+            <label>Dtype columns<input id="dtype-columns" type="text" value="quantity:int, unit_price:float, amount:float" placeholder="amount:float"></label>
+            <label>Required columns<input id="required-columns" type="text" value="customer_name" placeholder="customer_name, payment_mode"></label>
+            <label>Country<select id="country-select"><option>Loading countries…</option></select></label>
+          </div>
+          <p id="country-state" class="async-state">Loading country rules…</p>
+          <div class="country-form" aria-label="Add country rule">
+            <label>Code<input id="country-code" type="text" maxlength="3" placeholder="US"></label>
+            <label>Phone length<input id="country-length" type="number" min="1" placeholder="10"></label>
+            <button id="add-country" class="button-secondary" type="button">Add country</button>
+          </div>
+          <p id="country-error" class="inline-error hidden" role="alert"></p>
+        </details>
+      </form>
+    </section>
+
+    <section id="processing-view" class="view hidden" aria-labelledby="processing-title">
+      <div class="section-heading">
+        <div><h1 id="processing-title">Validating your file</h1><p id="processing-copy">Connecting to the validator…</p></div>
+        <strong id="progress-label">0%</strong>
+      </div>
+      <div class="progress-track" aria-label="Validation progress"><div id="progress-bar" class="progress-bar"></div></div>
+      <p id="processing-state" class="async-state">Waiting for processing updates…</p>
+      <div id="log-feed" class="log-feed" aria-live="polite"><div class="log-line">Connecting to event stream…</div></div>
+      <div id="processing-error" class="error-panel hidden" role="alert">
+        <strong>We couldn’t finish this validation.</strong>
+        <p id="processing-error-message"></p>
+        <button id="try-again" type="button">Try again</button>
+      </div>
+    </section>
+
+    <section id="results-view" class="view hidden" aria-labelledby="results-title">
+      <div id="results-loading" class="async-state">Loading validation results…</div>
+      <div id="results-content" class="hidden">
+        <div class="section-heading"><div><h1 id="results-title">Validation complete</h1><p>Your clean and flagged records are ready.</p></div></div>
+        <div class="stats-grid">
+          <div><span>Total rows</span><strong id="total-rows">0</strong></div>
+          <div><span>Valid</span><strong id="valid-rows" class="valid-text">0</strong><small id="valid-percent"></small></div>
+          <div><span>Invalid</span><strong id="invalid-rows" class="error-text">0</strong><small id="invalid-percent"></small></div>
+          <div><span>Chunks Generated</span><strong id="chunks-generated">0</strong></div>
+          <div><span>Processing time</span><strong id="processing-time">0s</strong></div>
+        </div>
+        <div class="results-grid">
+          <div><h2>Detailed error breakdown</h2><div id="error-breakdown" class="breakdown"><p class="async-state">Loading error categories…</p></div></div>
+          <div class="downloads">
+            <a id="download-clean" class="button" href="#">Download clean CSV</a>
+            <a id="download-error" class="button button-secondary" href="#">Download errors</a>
+            <a id="download-chunks" class="button button-secondary" href="#">Download Chunks</a>
+            <button id="process-another" class="button-secondary" type="button">Process another file</button>
+          </div>
+        </div>
+      </div>
+      <p id="results-error" class="inline-error hidden" role="alert"></p>
+    </section>
+
+    <section id="history-section" class="history" aria-labelledby="history-title">
+      <div class="section-heading"><div><h2 id="history-title">Recent jobs</h2><p>Open a completed run or resume one that is still processing.</p></div><button id="refresh-history" class="text-button" type="button">Refresh</button></div>
+      <p id="history-state" class="async-state">Loading recent jobs…</p>
+      <div id="history-table-wrap" class="table-wrap hidden">
+        <table><thead><tr><th>File</th><th>Status</th><th>Valid / Invalid</th><th>Created</th></tr></thead><tbody id="history-body"></tbody></table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

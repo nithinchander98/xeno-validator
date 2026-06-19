@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: xeno-validator
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn --worker-class gthread --threads 4 --timeout 120 run:app"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: XENO_STORAGE_DIR
+        value: /tmp/xeno-validator
+      - key: CHUNK_SIZE
+        value: 1000
+      - key: MAX_FILE_MB
+        value: 50
